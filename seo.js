@@ -1,0 +1,2 @@
+/* Open tools from crawlable guides. Keep the homepage canonical URL unchanged. */
+(()=>{const launch=()=>{if(!location.hash.startsWith('#tool='))return;const id=location.hash.slice(6);if(!Object.prototype.hasOwnProperty.call(byId,id))return;if(dialog.open){dialog.addEventListener('close',()=>openTool(id),{once:true});dialog.close()}else openTool(id)};window.addEventListener('hashchange',launch);launch()})();
