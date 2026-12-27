@@ -1,23 +1,166 @@
 # Utility Desk
 
-Utility Desk is a browser-only toolkit with 58 tools for CSC and everyday tasks, including PDF tools, document conversions, photo and signature preparation, metadata cleaning, QR codes, English OCR, and local centre management.
+**58 browser-based tools for CSC operators, students, office work and everyday tasks.**
+
+Utility Desk brings document processing, PDF utilities, passport-size photos, signature preparation, file privacy tools and centre-management utilities into one convenient workspace. It runs entirely in a modern browser: no account, API key, backend server, database or installation is required.
+
+## Live website
+
+**[Open Utility Desk → https://ashu-scode.github.io/utility-desk/](https://ashu-scode.github.io/utility-desk/)**
+
+Hosted on GitHub Pages over HTTPS. The deployed application is independent of ChatGPT and does not require a ChatGPT subscription to use.
+
+## Highlights
+
+- **58 tools in nine categories**, with searchable cards, quick access, favourites and recently used tools.
+- **CSC-ready photo and signature preparation:** passport photos, printable sheets, custom dimensions and upload-size limits.
+- **Local file processing:** documents and images are processed on the user's device rather than uploaded to an application server.
+- **Offline support:** download the bundled resources in advance and use core tools without an internet connection.
+- **Responsive workspace** with light and dark themes, mobile-friendly layouts and labelled form controls.
+- **Zero build step:** all application files and runtime libraries are included in this repository.
+
+## Available tools
+
+| Category | Count | Tools |
+| --- | ---: | --- |
+| CSC & photo | 14 | Passport photo studio; Signature maker; Photo / signature to KB; PDF to KB limit; Place signature on PDF; ID card print layout; Scan cleanup; Crop & rotate image; File size checker; Age calculator; Service receipt; Photo background changer; Document scanner; A4 print layout maker |
+| Documents | 9 | Document creator; Word to PDF; PDF to Word; Word to text; CSV to Excel; Excel to CSV; Image / PDF OCR (English); Application letter; Hindi typing |
+| Privacy & files | 7 | Metadata remover; Aadhaar privacy masking; Permanent PDF redaction; Protect PDF with password; ZIP manager; QR code generator; QR code reader |
+| Centre management | 4 | Customer service register; Daily billing & expenses; Application checklist; Offline toolkit |
+| PDF tools | 10 | Merge PDF; Extract PDF pages; Compress PDF; Rotate PDF; Images to PDF; PDF to images; Reorder PDF; PDF watermark; Page numbers; Extract PDF text |
+| Image tools | 3 | Compress image; Resize image; Convert image |
+| Text tools | 3 | Word counter; Text case converter; Clean up text |
+| Developer tools | 4 | JSON formatter; Base64 encoder; URL encoder; Hash generator |
+| Everyday tools | 4 | Password generator; Unit converter; Timestamp converter; Percentage calculator |
+| **Total** | **58** | |
+
+### Typical workflows
+
+- **Online application:** resize a photograph or signature to the prescribed dimensions and maximum file size; check the resulting file before uploading it to the relevant portal.
+- **Document preparation:** scan or clean up a document photo, extract English text using OCR, combine pages into a PDF, and compress the file if needed.
+- **Privacy:** remove standard metadata from a file, mask authorised copies of identity documents, or permanently redact selected PDF areas before sharing.
+- **Daily office work:** create printable receipts and letters, convert CSV/Excel files, generate QR codes and maintain local checklists.
+
+## Privacy and local data
+
+Utility Desk does not need an application server or cloud account to process files. The static host serves the application's code and bundled libraries; selected documents are processed locally. Downloaded results remain on your device.
+
+Customer register entries, billing records, checklists, favourites, recent tools and preferences are stored in the current browser's local storage. These records are **not encrypted**, backed up automatically, or synchronised across browsers, devices or domains. Clearing site data, using a different browser profile, migrating to a different domain or losing the device can remove access to them.
+
+Use a trusted device and browser profile, especially for customer documents. Only process documents you own or are authorised to handle. This is an independent utility, not an official CSC, Aadhaar or government application portal.
+
+## Install and use offline
+
+1. Open the [live website](https://ashu-scode.github.io/utility-desk/) while connected to the internet.
+2. Open **Centre management → Offline toolkit**.
+3. Select **Download offline pack** and wait for the completion message.
+4. Keep the cached data in the same browser profile.
+
+The offline pack includes the application shell and bundled engines (including English OCR). The service worker caches static resources, not customer files. Browser storage may be cleared or evicted; keep internet access available for initial setup and updates.
+
+To install the app, use **Install app** in the offline toolkit or your browser's install menu if supported. On iPhone, open the website in Safari, use Share, then Add to Home Screen. Installation availability depends on the browser and operating system.
 
 ## Run locally
 
-No build, API key, database, or backend is needed. From the repository directory, run:
+### Requirements
+
+- A modern browser with JavaScript enabled (such as Chrome, Edge, Firefox or Safari).
+- Git, or a downloaded ZIP of the repository.
+- Python 3 (only for the following local static-server example).
+
+Clone the repository and serve the included files:
 
 ```sh
+git clone https://github.com/Ashu-sCode/utility-desk.git
+cd utility-desk
 python -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080 in a modern browser. Localhost or HTTPS is required for secure-context features such as offline caching and PDF password protection.
+Open [http://localhost:8080](http://localhost:8080) in your browser.
 
-## Deploy
+On Windows, use `py -m http.server 8080 --directory dist` if `python` is not recognised. Stop the server with Ctrl+C.
 
-Publish the contents of `dist/` as a static website, with appropriate MIME types for JavaScript modules (`.mjs`), WebAssembly (`.wasm`), and the OCR language data. Use HTTPS. There is no build command. The service worker and manifest must be served from the website's root directory, and the bundled vendor assets must be retained.
+There is no npm install or build command. Use a local HTTP server rather than opening `index.html` directly as a file. Localhost or HTTPS is needed for secure-context features such as offline caching.
 
-The offline toolkit downloads the static resources in advance. Customer files are processed in the browser. Customer register, billing, checklists, recent tools, favourites and preferences are stored locally; they are not synced between browsers or domains. Records are not encrypted.
+## Technology and repository structure
 
-Office conversions are text/value-oriented rather than preserving every element of Microsoft Office layout. PDF image compression and redaction flatten pages into images. The metadata tool removes standard Office document properties, not comments or tracked changes. Verify output against official application requirements before submitting. QR decoding works best on clear images. The background changer works best with a flat colour background.
+The application uses vanilla HTML, CSS and JavaScript, browser file and canvas APIs, local storage, Web Workers, WebAssembly and a service worker. It includes PDF.js, pdf-lib, QR libraries, an English OCR engine and locally bundled assets.
 
-The third-party libraries and their license notices are included under `dist/vendor/`. The application is ready to run as shipped.
+```text
+utility-desk/
+├── README.md
+├── .gitignore
+└── dist/                       # Ready-to-serve application
+    ├── index.html              # Application shell
+    ├── styles.css              # Responsive styles and themes
+    ├── app.js                  # Main workspace and core tools
+    ├── csc.js                  # CSC-oriented tools
+    ├── extras.js               # Additional utilities
+    ├── icons.js                # Interface icons
+    ├── manifest.webmanifest    # PWA configuration
+    ├── sw.js                   # Service worker and offline cache
+    ├── icon-192.png
+    ├── icon-512.png
+    └── vendor/                 # Bundled libraries, workers and data
+```
+
+## Hosting and deployment
+
+### Current deployment: GitHub Pages
+
+| Setting | Value |
+| --- | --- |
+| Repository | [Ashu-sCode/utility-desk](https://github.com/Ashu-sCode/utility-desk) |
+| Application/source branch | `main` |
+| Publishing branch | [`gh-pages`](https://github.com/Ashu-sCode/utility-desk/tree/gh-pages) |
+| Pages source | Deploy from a branch |
+| Publishing directory | `/ (root)` |
+| Live URL | [ashu-scode.github.io/utility-desk/](https://ashu-scode.github.io/utility-desk/) |
+
+The `main` branch contains the application under `dist/`. The `gh-pages` branch contains those deployable files directly at its root, with a `.nojekyll` marker. GitHub Pages serves the publishing branch, not the README or source branch.
+
+### Publish future updates
+
+1. Make and test application changes under `dist/` on `main`, then commit and push.
+2. Check out the `gh-pages` branch in a separate Git worktree (for example, from a clone with both branches):
+   ```sh
+   git fetch origin
+   git worktree add ../utility-desk-pages gh-pages
+   ```
+   If the local publishing branch does not exist yet, use `git worktree add -b gh-pages ../utility-desk-pages origin/gh-pages` instead.
+3. Copy the contents of the updated `dist/` directory into the root of that worktree. Preserve `.nojekyll`, retain all bundled assets, and remove obsolete application files if appropriate.
+4. Review changes in the publishing worktree, commit and push:
+   ```sh
+   git -C ../utility-desk-pages status
+   git -C ../utility-desk-pages add -A
+   git -C ../utility-desk-pages diff --cached --stat
+   git -C ../utility-desk-pages commit -m "Deploy Utility Desk update"
+   git -C ../utility-desk-pages push origin gh-pages
+   ```
+5. Check the Pages deployment in [GitHub Actions](https://github.com/Ashu-sCode/utility-desk/actions) and verify the live URL. Refresh the offline pack after updates; when changing cached assets, update the service-worker cache version as needed.
+
+There is no automatic sync from `main` to `gh-pages` in the current deployment. README-only edits on `main` do not require republishing the app.
+
+### Other static hosting providers
+
+Publish the **contents** of `dist/` as the web root of a static site, without a build command. Enable HTTPS, retain the entire vendor directory and serve JavaScript modules (`.mjs`), WebAssembly (`.wasm`) and OCR data with compatible MIME types. Keep the service worker and manifest at the application's base path. The site can run on localhost or another compatible static host independently of GitHub Pages.
+
+## Limitations
+
+- Word/PDF and spreadsheet conversions are text- or value-oriented and do not preserve every element of the original Office layout.
+- OCR supports English; the Hindi OCR model is intentionally excluded. Hindi phonetic typing is a separate tool.
+- PDF image compression and permanent redaction flatten processed pages into images, which can affect quality, text selectability and accessibility.
+- Metadata removal targets supported standard metadata (including image EXIF/GPS and standard PDF/Office properties), not every possible hidden data source. Office comments and tracked changes are not removed.
+- The photo background changer works best on a plain background. QR decoding works best with a clear, well-lit image.
+- Large or complex files may be slower or exceed available browser memory; test on the intended device.
+- Always inspect generated documents, page sizes, file sizes, redactions and photo dimensions against the target portal's requirements before using them.
+
+## Deployment verification
+
+The GitHub Pages migration was checked by opening the live dashboard, confirming all 58 tools were listed, generating a downloadable QR PNG and completing the offline pack download. These are deployment smoke checks, not a guarantee that every input format or browser works identically.
+
+## Feedback, maintenance and licensing
+
+For bugs or feature requests, open a [GitHub issue](https://github.com/Ashu-sCode/utility-desk/issues). Include the tool name, browser, expected result and reproduction steps, but do not attach private customer files or identity documents.
+
+Third-party library license notices are included under [`dist/vendor/`](dist/vendor/). The public repository does not currently contain a separate project-level license file; third-party components retain their respective licenses.
