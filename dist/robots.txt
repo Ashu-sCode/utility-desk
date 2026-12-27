@@ -1,0 +1,4 @@
+# For deployment at the host root; project subdirectories cannot control host-wide crawling.
+User-agent: *
+Allow: /
+Sitemap: https://ashu-scode.github.io/utility-desk/sitemap.xml

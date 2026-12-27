@@ -159,6 +159,12 @@ Publish the **contents** of `dist/` as the web root of a static site, without a 
 
 The GitHub Pages migration was checked by opening the live dashboard, confirming all 58 tools were listed, generating a downloadable QR PNG and completing the offline pack download. These are deployment smoke checks, not a guarantee that every input format or browser works identically.
 
+## Search visibility (SEO)
+
+The homepage includes search and social metadata, a canonical URL, accurate web application structured data and the complete tool catalogue in its initial HTML. Eight static, linked guides explain common workflows and open the corresponding working tools. See the [XML sitemap](https://ashu-scode.github.io/utility-desk/sitemap.xml).
+
+To request discovery, add the live website as a URL-prefix property in Google Search Console, verify ownership and submit the sitemap. The included `robots.txt` is suitable when deployed at a host root; GitHub project sites use a subdirectory, so crawlers look for robots.txt at the domain root instead. No search-engine indexing, ranking or rich result is guaranteed. No fabricated ratings or reviews are included.
+
 ## Feedback, maintenance and licensing
 
 For bugs or feature requests, open a [GitHub issue](https://github.com/Ashu-sCode/utility-desk/issues). Include the tool name, browser, expected result and reproduction steps, but do not attach private customer files or identity documents.
