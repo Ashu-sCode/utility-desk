@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Utility Desk</title>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#3974ed"/>
+  <g fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round">
+    <rect x="14" y="14" width="14" height="14" rx="2.5"/>
+    <rect x="36" y="14" width="14" height="14" rx="2.5"/>
+    <rect x="14" y="36" width="14" height="14" rx="2.5"/>
+    <rect x="36" y="36" width="14" height="14" rx="2.5"/>
+  </g>
+</svg>
