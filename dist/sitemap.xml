@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ashu-scode.github.io/utility-desk/</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/passport-size-photo.html</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/photo-signature-resizer.html</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/merge-pdf.html</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/compress-pdf.html</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/metadata-remover.html</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/image-to-text-ocr.html</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/word-to-pdf.html</loc></url>
-  <url><loc>https://ashu-scode.github.io/utility-desk/guides/pdf-to-word.html</loc></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/age-calculator.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/compress-image.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/compress-pdf.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/image-to-text-ocr.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/jpg-to-pdf.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/merge-pdf.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/metadata-remover.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/passport-size-photo.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/pdf-size-reducer.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/pdf-to-word.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/photo-background-changer.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/photo-signature-resizer.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/qr-code-generator.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/signature-maker.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/split-pdf.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/guides/word-to-pdf.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://ashu-scode.github.io/utility-desk/about.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
