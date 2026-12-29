@@ -219,3 +219,78 @@ dialog::backdrop{background:#0b152f77;backdrop-filter:blur(2px)}
 
 /* Phase 3: visible and accessible processing status, independent of tool settings. */
 .job-panel{position:sticky;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:13px 23px;display:flex;align-items:center;gap:14px;box-shadow:0 -4px 16px #1427460c}.job-copy{flex:1;min-width:0}.job-copy strong{font-size:13px;font-weight:650;display:block;overflow-wrap:anywhere}.job-copy small{font-size:11px;color:var(--muted);display:block}.job-copy progress{display:block;width:100%;height:8px;margin:7px 0;accent-color:var(--blue)}.job-panel button{min-width:82px}.job-running .workflow-footer{display:none!important}.job-running .modal-guide{pointer-events:none;opacity:.65}.job-running #body{cursor:progress}.job-running .drop{pointer-events:none}.job-running .sign-pad,.job-running canvas{pointer-events:none}@media(max-width:760px){.job-panel{padding:12px 14px;gap:10px}.job-copy strong{font-size:12px}.job-copy small{font-size:10px}.job-panel button{min-width:68px;padding:9px}}
+
+/* Clean workspace: focused start screen, one navigation path per task. */
+:root{--side-width:220px;--bg:#f8f9fb}
+html.dark{--bg:#101827}
+aside{gap:15px;padding:20px 13px}
+.brand{padding:3px 7px 13px;font-size:20px}
+.side-top .logo{width:35px;height:35px}
+.side-group .nav-item{font-size:14px;min-height:41px}
+.categories-nav{border-top:1px solid var(--line);padding-top:10px}
+.categories-nav summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px;cursor:pointer;font-size:13px;font-weight:650;color:var(--muted);border-radius:7px}
+.categories-nav summary::-webkit-details-marker{display:none}
+.categories-nav summary:hover{background:var(--soft)}
+.categories-nav summary svg{width:16px;height:16px}
+.categories-nav[open] summary svg{transform:rotate(180deg)}
+#nav .nav-item{font-size:13px}
+.side-bottom{padding-top:12px}
+.app-header{height:65px;box-shadow:none}
+.top-right{width:min(490px,60%)}
+main{max-width:1220px;padding:32px 44px 16px}
+#hero{padding:0;min-height:0;background:none;border:0;box-shadow:none;border-radius:0}
+#hero::before{display:none}
+#hero h1{font-size:clamp(26px,3vw,35px);font-weight:750;letter-spacing:-1px}
+#hero p{margin:8px 0 0;display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}
+#hero p svg{width:16px;height:16px;color:var(--green);flex:none}
+#quick>.section-head,#categoryDirectory>.section-head{margin-top:30px;margin-bottom:12px}
+.section-head h2{font-size:19px;font-weight:700;letter-spacing:-.35px}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.common-card{min-width:0;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:11px;transition:border-color .15s,background .15s}
+.common-card:hover{border-color:#9cb6ed}
+.common-card .quick-card{border:0;background:none;box-shadow:none;border-radius:10px;width:100%;gap:13px;padding:14px 48px 14px 15px;min-height:78px}
+.common-card .quick-card:hover{background:var(--soft)}
+.common-card .quick-card strong{font-size:15px;font-weight:650}
+.common-card .quick-card small{font-size:12px;margin-top:3px}
+.common-card .tool-icon{width:42px;height:42px}
+.common-card .star{top:50%;transform:translateY(-50%);right:8px;background:transparent}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--surface);border-radius:11px;overflow:hidden}
+.directory-card{display:flex;min-width:0;align-items:center;gap:10px;text-align:left;padding:13px;min-height:67px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.directory-card:nth-child(3n){border-right:0}
+.directory-card:nth-last-child(-n+3){border-bottom:0}
+.directory-card:hover{background:var(--soft)}
+.directory-card:focus-visible{outline-offset:-3px}
+.directory-icon{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none}
+.directory-icon svg{width:18px;height:18px}
+.directory-label{flex:1;min-width:0}
+.directory-label strong{font-size:13px;line-height:1.35;font-weight:650;display:block}
+.directory-label small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.directory-arrow{width:15px;height:15px;flex:none;color:var(--muted)}
+#categoryDirectory .text-button{padding-right:0}
+#categoryDirectory .text-button span{display:grid;place-items:center}
+#tools>.section-head,#workflows>.section-head,#guideSection>.section-head{margin:0 0 18px}
+#tools>.section-head h2,#workflows>.section-head h2,#guideSection>.section-head h2{font-size:27px;letter-spacing:-.6px}
+#filters{display:flex;align-items:center;gap:9px;margin:0 0 24px;padding:0;overflow:visible}
+#filters label{color:var(--muted);font-size:13px}
+#categorySelect{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;font-size:13px;max-width:100%;min-height:40px}
+#tools .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#tools .tool-grid.tool-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tools .tool-card{min-height:122px;box-shadow:none}
+#tools .tool-open{padding:12px;gap:8px}
+#tools .tool-open .tool-icon{width:35px;height:35px}
+#tools .tool-open .tool-icon svg{width:19px;height:19px}
+#tools .tool-open .tool-name{font-size:14px;padding:0}
+#tools .tool-description{line-height:1.4}
+#tools .tool-list .tool-card{min-height:77px}
+#tools .tool-list .tool-open{padding:12px 43px 12px 12px;gap:10px}
+#tools .tool-list .star{right:6px;background:transparent}
+#workflows .workflow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#guideSection .seo-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+footer{margin-top:34px;padding:16px 0;min-height:50px}
+.footer-links{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.footer-links a:hover{text-decoration:underline}
+@media(max-width:1100px){main{padding:28px 28px 16px}#tools .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#workflows .workflow-grid{grid-template-columns:1fr}}
+@media(max-width:940px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-card:nth-child(n){border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.directory-card:nth-child(2n){border-right:0}.directory-card:last-child{grid-column:1/-1;border:0}.directory-card:nth-last-child(2){border-bottom:1px solid var(--line)}}
+@media(max-width:760px){:root{--side-width:265px}main{padding:24px 16px 12px}.app-header{height:auto;min-height:0}.top-right{width:auto}.common-card .quick-card{min-height:72px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-card{padding:12px 10px;gap:8px}.directory-card strong{font-size:12px}#quick>.section-head,#categoryDirectory>.section-head{margin-top:25px}#tools .tool-grid.tool-list{grid-template-columns:1fr}#hero h1{font-size:27px}#hero p{font-size:13px}#guideSection .seo-guide-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.quick-grid{grid-template-columns:1fr;gap:8px}.common-card .quick-card{min-height:65px;padding:10px 48px 10px 12px}.common-card .quick-card strong{font-size:14px}.common-card .quick-card small{font-size:12px}.common-card .tool-icon{width:37px;height:37px}.directory-icon{width:29px;height:29px}.directory-arrow{display:none}.directory-card{min-height:62px}.section-head h2{font-size:18px}#categoryDirectory .text-button{font-size:12px}#tools .tool-grid{gap:8px}#tools .tool-card{min-height:133px}#tools .tool-open{padding:11px 10px}#tools .tool-open .tool-description{font-size:12px}#tools .tool-open .tool-name{font-size:13px}.footer-links{gap:10px}}
+@media(max-width:350px){.directory-grid{grid-template-columns:1fr}.directory-card:nth-child(n){border-right:0}.directory-card:last-child{border-bottom:0}#tools .tool-grid{grid-template-columns:1fr}}

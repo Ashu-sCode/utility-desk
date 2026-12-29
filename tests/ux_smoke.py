@@ -14,23 +14,36 @@ def main():
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         url=f'http://127.0.0.1:{server.server_port}/'
         page.goto(url)
+        page.wait_for_selector('#quickGrid .quick-card')
+        assert page.locator('#quickGrid .quick-card').count()==6
+        assert page.locator('#categoryGrid .directory-card').count()==9
+        assert not page.locator('#tools').is_visible() and not page.locator('#workflows').is_visible() and not page.locator('#guideSection').is_visible()
+        page.locator('#categoryGrid [data-view="PDF tools"]').click()
+        assert page.locator('#sections .tool-open').count()==10
+        page.locator('#categorySelect').select_option('Image tools')
+        assert page.locator('#sections .tool-open').count()==3
+        page.locator('#side [data-view="Home"]').click()
+        page.locator('#explore').click()
         assert page.locator('#sections .tool-open').count()==58
+        page.locator('#side [data-view="Home"]').click()
         search=page.get_by_role('searchbox',name='Search all tools')
         search.fill('JPG to PDF');assert page.locator('#sections [data-tool=images-pdf]').is_visible()
         page.get_by_role('button',name='List view').click();assert page.locator('#sections .tool-list').is_visible()
         page.get_by_role('button',name='Clear search').click()
-        page.locator('#sections [data-star=passport]').click()
+        page.locator('#quickGrid [data-star=passport]').click()
         page.locator('#side [data-view=Favorites]').click();assert page.locator('#sections .tool-open').count()==1
-        page.locator('#side [data-view="All tools"]').click()
+        page.locator('#side [data-view="Guided tasks"]').click()
         page.locator('[data-flow=application]').click()
         assert page.locator('#workflowPanel .workflow-steps li').count()==5
         page.locator('[data-step-check=passport]').check()
         page.locator('#workflowNext').click();assert page.locator('#modalTitle').inner_text()=='Signature maker'
         page.locator('#close').click();wait_js(page,"!document.querySelector('#body').children.length")
+        page.locator('#side [data-view="Home"]').click()
         page.locator('#quickGrid [data-tool=form-image]').click()
         page.locator('#sourceFile').set_input_files(str(d/'photo.jpg'))
         wait_js(page,"document.querySelector('#sourceFileSummary')?.textContent.includes('photo.jpg')")
         page.locator('#close').click();wait_js(page,"!document.querySelector('#body').children.length")
+        page.locator('#categoryGrid [data-view="Image tools"]').click()
         page.locator('#sections [data-tool=compress-image]').click()
         page.locator('#file').set_input_files(str(d/'photo.jpg'))
         page.locator('#run').click()
@@ -39,6 +52,10 @@ def main():
         page.locator('#openNextTool').click()
         wait_js(page,"document.querySelector('#modalTitle')?.textContent==='File size checker' && document.querySelector('#checkFilesSummary')?.textContent.length>0")
         page.locator('#close').click()
+        page.locator('#sideGuides').click()
+        assert page.locator('#guideSection').is_visible() and page.locator('#guideSection .seo-guide-grid a').count()==16
+        assert not page.locator('#tools').is_visible()
+        page.locator('#side [data-view="Home"]').click()
         page.set_viewport_size({'width':390,'height':844})
         page.get_by_role('button',name='Open navigation').click()
         assert page.locator('#side').evaluate('(e)=>e.classList.contains("open")')

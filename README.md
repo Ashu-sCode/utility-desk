@@ -161,6 +161,10 @@ Publish the **contents** of `dist/` as the web root of a static site, without a 
 - Document scanner: automatic corner suggestion on high-contrast paper, keyboard and pointer adjustment, and manual fallback.
 - Metadata remover: before-and-after inventory of recognised container blocks and standard document properties. This is not exhaustive forensic detection.
 
+## Clean workspace update
+
+The default Home view presents six common CSC tools and a compact nine-category directory. The full 58-tool catalogue, favorites, recent tools, guided tasks and all sixteen help guides remain separate, accessible destinations. Search works across all categories regardless of the current view. The category picker lets users switch categories without opening the sidebar. Existing tool links, local preferences, offline downloads, SEO metadata and static guide pages are preserved.
+
 ## Phase 3: performance, reliability and safety
 
 - The dashboard defers application scripts, and QR, PDF and OCR engines load only when required. The static catalogue remains present in the initial HTML.

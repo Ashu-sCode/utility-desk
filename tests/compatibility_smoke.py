@@ -11,6 +11,12 @@ def main():
             context=browser.new_context(viewport=size,has_touch=size['width']<500)
             page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
             root=f'http://127.0.0.1:{server.server_port}/';page.goto(root);page.wait_for_selector('#quickGrid .quick-card')
+            assert page.locator('#quickGrid .quick-card').count()==6
+            assert page.locator('#categoryGrid .directory-card').count()==9
+            assert not page.locator('#tools').is_visible()
+            assert not page.locator('#guideSection').is_visible()
+            assert not page.locator('#workflows').is_visible()
+            page.locator('#explore').click()
             assert page.locator('#sections .tool-open').count()==58
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if size['width']<500:
