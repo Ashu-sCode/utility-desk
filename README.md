@@ -99,6 +99,7 @@ utility-desk/
     ├── index.html              # Application shell
     ├── styles.css              # Shared tool styles and themes
     ├── ux.css                  # Responsive task-first dashboard and workflow panels
+    ├── runtime.js              # File validation, job lifecycle and cancellation
     ├── app.js                  # Main workspace and core tools
     ├── csc.js                  # CSC-oriented tools
     ├── extras.js               # Additional utilities
@@ -160,6 +161,15 @@ Publish the **contents** of `dist/` as the web root of a static site, without a 
 - Document scanner: automatic corner suggestion on high-contrast paper, keyboard and pointer adjustment, and manual fallback.
 - Metadata remover: before-and-after inventory of recognised container blocks and standard document properties. This is not exhaustive forensic detection.
 
+## Phase 3: performance, reliability and safety
+
+- The dashboard defers application scripts, and QR, PDF and OCR engines load only when required. The static catalogue remains present in the initial HTML.
+- Long-running file operations display a processing panel and cancel control. Cancellation is cooperative at safe checkpoints; some main-thread encoding or worker startup must finish first. Dialog controls are locked while a file is being read or processed, preventing overlapping jobs.
+- File handling rejects unsupported or empty inputs where meaningful, with guardrails of 150 MiB per file, 300 MiB per batch and 200 files per batch. File inspection and ZIP packaging can accept empty files. Decoded images are limited to 64 MP and raster PDF conversion to 100 pages per run. Complex PDFs, very large images and low-memory devices may need smaller batches.
+- PDF rendering disables expression evaluation and limits raster dimensions. ZIP extraction checks declared sizes and CRC integrity; duplicate ZIP output names are made unique. Centre CSV exports neutralise common formula-like prefixes. The dashboard has a restrictive same-origin content security policy.
+- Offline resources use an explicit allowlist, a versioned shell and reusable vendor cache. The offline toolkit reports actual cached resources and supports retry/repair and cancellation. It retains successfully cached resources when interrupted; customer files are not cached. Service-worker and browser support still vary.
+- The GitHub Actions quality workflow runs algorithm and static checks, browser smoke tests, malformed-input and output tests, offline checks, and desktop/mobile-viewport catalogue checks across Chromium, Firefox and WebKit. This is not a substitute for testing physical devices and arbitrary input files.
+
 ## Developer checks
 
 The `tests/` directory contains local algorithm checks and browser output smoke tests. From the repository root:
@@ -168,10 +178,13 @@ The `tests/` directory contains local algorithm checks and browser output smoke 
 npm install --no-save @napi-rs/canvas
 node tests/algorithm_checks.cjs
 node tests/ux_checks.cjs
+node tests/runtime_checks.cjs
 python -m pip install playwright Pillow PyMuPDF
 python -m playwright install chromium
 python tests/smoke_tools.py
 python tests/ux_smoke.py
+python tests/reliability_smoke.py
+python tests/compatibility_smoke.py
 ```
 
 Tests use synthetic files and a local HTTP server, without uploading customer documents. Browser tests require an installed Chromium executable; set `CHROMIUM_EXECUTABLE` to use an existing installation.
