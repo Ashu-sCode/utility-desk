@@ -145,11 +145,34 @@ There is no automatic sync from `main` to `gh-pages` in the current deployment. 
 
 Publish the **contents** of `dist/` as the web root of a static site, without a build command. Enable HTTPS, retain the entire vendor directory and serve JavaScript modules (`.mjs`), WebAssembly (`.wasm`) and OCR data with compatible MIME types. Keep the service worker and manifest at the application's base path. The site can run on localhost or another compatible static host independently of GitHub Pages.
 
+## Improved CSC workflows
+
+- Passport studio: configurable print gap and margin, live first-sheet layout and pagination, optional verified JPG KB cap and print DPI metadata.
+- Signature maker: live cleaned preview, adjustable padding and verified JPG size cap.
+- Photo/signature resizer: before-and-after preview, crop positioning, exact dimension validation and strict minimum/maximum byte-size rules (1 KB = 1024 bytes). Unachievable settings fail rather than yielding a misleading download.
+- PDF compression: text-preserving structural re-save, or deliberate image-only compression. Structural optimization may not shrink a file; both modes can invalidate signatures. The target-KB tool never provides an oversized result as a successful download.
+- Document scanner: automatic corner suggestion on high-contrast paper, keyboard and pointer adjustment, and manual fallback.
+- Metadata remover: before-and-after inventory of recognised container blocks and standard document properties. This is not exhaustive forensic detection.
+
+## Developer checks
+
+The `tests/` directory contains local algorithm checks and browser output smoke tests. From the repository root:
+
+```sh
+npm install --no-save @napi-rs/canvas
+node tests/algorithm_checks.cjs
+python -m pip install playwright Pillow PyMuPDF
+python -m playwright install chromium
+python tests/smoke_tools.py
+```
+
+Tests use synthetic files and a local HTTP server, without uploading customer documents. Browser tests require an installed Chromium executable; set `CHROMIUM_EXECUTABLE` to use an existing installation.
+
 ## Limitations
 
 - Word/PDF and spreadsheet conversions are text- or value-oriented and do not preserve every element of the original Office layout.
 - OCR supports English; the Hindi OCR model is intentionally excluded. Hindi phonetic typing is a separate tool.
-- PDF image compression and permanent redaction flatten processed pages into images, which can affect quality, text selectability and accessibility.
+- PDF image-only compression and permanent redaction flatten processed pages into images, which can affect quality, text selectability and accessibility.
 - Metadata removal targets supported standard metadata (including image EXIF/GPS and standard PDF/Office properties), not every possible hidden data source. Office comments and tracked changes are not removed.
 - The photo background changer works best on a plain background. QR decoding works best with a clear, well-lit image.
 - Large or complex files may be slower or exceed available browser memory; test on the intended device.
