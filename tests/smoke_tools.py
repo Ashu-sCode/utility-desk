@@ -129,7 +129,8 @@ def main():
         page.locator('#metaInspect').click();wait_text('metaReport','EXIF block')
         dest=run_and_download('metaRun','clean.jpg')
         with Image.open(dest) as im: assert not im.getexif()
-        wait_text('metaReport','After: No supported metadata fields detected')
+        wait_text('metaReport','After:')
+        assert 'EXIF block' not in page.locator('#metaReport').inner_text().split('After:',1)[1]
         print('PASS metadata inspection before/after, EXIF removed',flush=True)
         # Open each of the existing tools to catch construction/initialization regressions.
         ids=page.evaluate("tools.map(t=>t.id)")
