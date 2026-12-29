@@ -1,5 +1,5 @@
 """Browser smoke and output checks. Run: python -m pip install playwright Pillow PyMuPDF; playwright install chromium; python tests/smoke_tools.py"""
-import contextlib, http.server, os, pathlib, tempfile, threading
+import contextlib, http.server, os, pathlib, tempfile, threading, time
 from PIL import Image, ImageDraw
 import fitz
 from playwright.sync_api import sync_playwright
@@ -13,6 +13,14 @@ def serve():
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), lambda *a, **kw: QuietHandler(*a, directory=str(ROOT), **kw))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
+
+def wait_js(page, expression, arg=None, timeout=30000):
+    # Direct evaluation is CDP/Playwright test instrumentation. Do not disable the site's CSP.
+    deadline=time.monotonic()+timeout/1000
+    while time.monotonic()<deadline:
+        if page.evaluate(expression,arg): return
+        time.sleep(0.05)
+    raise AssertionError(f'Timed out waiting for: {expression}')
 
 def fixtures(d):
     photo = Image.effect_noise((900, 1200), 50).convert('RGB')
@@ -49,14 +57,14 @@ def main():
         page.wait_for_selector('[data-tool="passport"]')
         def open_tool(id):
             if page.locator('#dialog').evaluate('(d)=>d.open'):
-                page.locator('#close').click();page.wait_for_function("!document.querySelector('#dialog').open && !document.querySelector('#body').children.length")
+                page.locator('#close').click();wait_js(page,"!document.querySelector('#dialog').open && !document.querySelector('#body').children.length")
             page.evaluate("(id)=>openTool(id)",id)
         def select_file(id,name):
             page.locator('#'+id).set_input_files(str(d/name))
         def val(id,value): page.locator('#'+id).fill(str(value))
         def choose(id,value): page.locator('#'+id).select_option(value)
         def wait_text(id,text):
-            page.wait_for_function("([id,t])=>document.querySelector('#'+id)?.textContent.includes(t)",[id,text])
+            wait_js(page,"([id,t])=>document.querySelector('#'+id)?.textContent.includes(t)",[id,text])
         def run_and_download(id,name):
             page.locator('#'+id).click()
             page.wait_for_selector('#results a[download]',timeout=90000)
@@ -65,7 +73,7 @@ def main():
             dest=d/name;dl.value.save_as(str(dest));return dest
         # Passport physical dimensions, exact DPI metadata, multi-sheet preview and download.
         open_tool('passport');select_file('sourceFile','photo.jpg');wait_text('photoSheetInfo','sheet(s)')
-        page.wait_for_function("document.querySelector('#photoPlaceholder').hidden")
+        wait_js(page,"document.querySelector('#photoPlaceholder').hidden")
         val('photoMaxKb',80);val('copies',12);val('photoGap',4);wait_text('photoSheetInfo','sheet(s)')
         out=run_and_download('photoSave','passport.jpg')
         with Image.open(out) as im:
@@ -79,7 +87,7 @@ def main():
         print('PASS passport dimensions, DPI, KB limit and print PDF',flush=True)
         # Signature preview and real transparent output.
         open_tool('signature');select_file('sigFile','signature.png')
-        page.wait_for_function("document.querySelector('#sigEmpty').hidden")
+        wait_js(page,"document.querySelector('#sigEmpty').hidden")
         val('sw',320); val('sh',100)
         dest=run_and_download('sigMake','sig.png')
         with Image.open(dest) as im:
@@ -118,7 +126,7 @@ def main():
         print('PASS PDF KB strict cap and deliberate raster fallback',flush=True)
         # Auto paper corner estimation on synthetic high-contrast document.
         open_tool('deskew');select_file('sourceFile','scan.png')
-        page.wait_for_function("document.querySelector('#scanCornersEmpty').hidden")
+        wait_js(page,"document.querySelector('#scanCornersEmpty').hidden")
         page.locator('#scanDetect').click();wait_text('status','Corners estimated')
         page.locator('#scanCorners').focus();page.keyboard.press('ArrowRight')
         dest=run_and_download('scanExport','straight.jpg')

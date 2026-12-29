@@ -1,7 +1,7 @@
 """Playwright UI checks for the responsive Phase 2 workspace. Requires installed Chromium."""
 import os
 from playwright.sync_api import sync_playwright
-from smoke_tools import serve, fixtures
+from smoke_tools import serve, fixtures, wait_js
 import tempfile
 from pathlib import Path
 
@@ -26,25 +26,25 @@ def main():
         assert page.locator('#workflowPanel .workflow-steps li').count()==5
         page.locator('[data-step-check=passport]').check()
         page.locator('#workflowNext').click();assert page.locator('#modalTitle').inner_text()=='Signature maker'
-        page.locator('#close').click();page.wait_for_function("!document.querySelector('#body').children.length")
+        page.locator('#close').click();wait_js(page,"!document.querySelector('#body').children.length")
         page.locator('#quickGrid [data-tool=form-image]').click()
         page.locator('#sourceFile').set_input_files(str(d/'photo.jpg'))
-        page.wait_for_function("document.querySelector('#sourceFileSummary')?.textContent.includes('photo.jpg')")
-        page.locator('#close').click();page.wait_for_function("!document.querySelector('#body').children.length")
+        wait_js(page,"document.querySelector('#sourceFileSummary')?.textContent.includes('photo.jpg')")
+        page.locator('#close').click();wait_js(page,"!document.querySelector('#body').children.length")
         page.locator('#sections [data-tool=compress-image]').click()
         page.locator('#file').set_input_files(str(d/'photo.jpg'))
         page.locator('#run').click()
         page.wait_for_selector('#results a[download]',timeout=60000)
         page.locator('#nextTool').select_option('file-check')
         page.locator('#openNextTool').click()
-        page.wait_for_function("document.querySelector('#modalTitle')?.textContent==='File size checker' && document.querySelector('#checkFilesSummary')?.textContent.length>0")
+        wait_js(page,"document.querySelector('#modalTitle')?.textContent==='File size checker' && document.querySelector('#checkFilesSummary')?.textContent.length>0")
         page.locator('#close').click()
         page.set_viewport_size({'width':390,'height':844})
         page.get_by_role('button',name='Open navigation').click()
         assert page.locator('#side').evaluate('(e)=>e.classList.contains("open")')
         page.get_by_role('button',name='Close navigation').click()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        page.goto(url+'#tool=merge');page.wait_for_function("document.querySelector('#modalTitle')?.textContent==='Merge PDF'")
+        page.goto(url+'#tool=merge');wait_js(page,"document.querySelector('#modalTitle')?.textContent==='Merge PDF'")
         assert page.locator('#dialog').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors, errors

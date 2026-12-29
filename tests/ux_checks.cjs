@@ -20,6 +20,6 @@ for(const item of [{blob:{type:'application/pdf'},name:'test.pdf'},{blob:{type:'
 assert.equal(nextActions({blob:{type:'text/plain'},name:'test.txt'}).length,0);
 assert.equal((html.match(/<article class="tool-card">/g)||[]).length,58);
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
-assert(html.includes('href="ux.css?v=phase3"'));assert(html.includes('src="app.js?v=phase3"'));assert.equal((read('sw.js').match(/"\.\/ux\.css\?v=phase3"/g)||[]).length,1);assert.equal((read('sw.js').match(/"\.\/app\.js\?v=phase3"/g)||[]).length,1);
+assert(html.includes('href="ux.css?v=phase3.1"'));assert(html.includes('src="app.js?v=phase3.1"'));assert.equal((read('sw.js').match(/"\.\/ux\.css\?v=phase3.1"/g)||[]).length,1);assert.equal((read('sw.js').match(/"\.\/app\.js\?v=phase3.1"/g)||[]).length,1);
 assert.equal((read('sitemap.xml').match(/<loc>/g)||[]).length,18);assert(fs.existsSync(path.join(dist,'google75d6fa0d45def28d.html')));
 console.log('PASS 58 tools, 9 categories, search synonyms, 3 workflows, 16 guides, handoff targets, offline stylesheet, static catalogue and sitemap');

@@ -2,7 +2,7 @@
 from pathlib import Path
 import os, tempfile, zipfile
 from playwright.sync_api import sync_playwright
-from smoke_tools import serve, fixtures
+from smoke_tools import serve, fixtures, wait_js
 
 def main():
     server=serve()
@@ -20,22 +20,22 @@ def main():
         assert not any('/vendor/pdf-lib.js' in s or '/vendor/ocr/' in s or '/vendor/qr.js' in s for s in requests)
         def open_tool(id):
             if page.locator('#dialog').evaluate('(d)=>d.open'):
-                page.locator('#close').click();page.wait_for_function("!document.querySelector('#dialog').open && !document.querySelector('#body').children.length")
+                page.locator('#close').click();wait_js(page,"!document.querySelector('#dialog').open && !document.querySelector('#body').children.length")
             page.evaluate('(id)=>openTool(id)',id)
         def load(id,file):page.locator('#'+id).set_input_files(str(d/file))
         def click(id):page.locator('#'+id).click()
-        def wait_text(id,s):page.wait_for_function("([id,s])=>document.querySelector('#'+id)?.textContent.includes(s)",[id,s])
+        def wait_text(id,s):wait_js(page,"([id,s])=>document.querySelector('#'+id)?.textContent.includes(s)",[id,s])
         def result(id,name):
             click(id);page.wait_for_selector('#results a[download]',timeout=90000)
             with page.expect_download() as dl:page.locator('#results a[download]').first.click()
             dest=d/name;dl.value.save_as(str(dest));return dest
         open_tool('compress-image');load('file','empty.jpg');wait_text('status','empty file');assert page.locator('#run').is_disabled()
-        open_tool('compress-pdf');load('file','bad.pdf');click('run');page.wait_for_function("document.querySelector('#status').classList.contains('error')");assert page.locator('#results a[download]').count()==0
+        open_tool('compress-pdf');load('file','bad.pdf');click('run');wait_js(page,"document.querySelector('#status').classList.contains('error')");assert page.locator('#results a[download]').count()==0
         open_tool('csv-xlsx');load('sourceFile','sample.csv');dest=result('docConvert','sample.xlsx')
         with zipfile.ZipFile(dest) as z:assert z.testzip() is None;assert b'001' in z.read('xl/worksheets/sheet1.xml')
         open_tool('xlsx-csv');load('sourceFile','sample.xlsx');dest=result('docConvert','export.csv');assert '001' in dest.read_text()
         open_tool('qr-create');page.locator('#qrText').fill('Utility Desk test');dest=result('qrGen','qr.png');assert any('/vendor/qr.js' in s for s in requests)
-        open_tool('qr-read');load('qrFile','qr.png');click('readQr');page.wait_for_function("document.querySelector('#cscTextOut')?.value.includes('Utility Desk test')")
+        open_tool('qr-read');load('qrFile','qr.png');click('readQr');wait_js(page,"document.querySelector('#cscTextOut')?.value.includes('Utility Desk test')")
         open_tool('age');page.locator('#dob').fill('2000-01-01');page.locator('#cutoff').fill('2026-01-01');click('ageCalc');assert page.locator('#ay').inner_text()=='26'
         open_tool('json');page.locator('#textInput').fill('{invalid');click('runText');assert page.locator('#status').get_attribute('class').endswith('error')
         page.locator('#textInput').fill('{"valid":true}');click('runText');assert 'true' in page.locator('#output').inner_text()
@@ -43,7 +43,7 @@ def main():
         page.evaluate("(()=>{let j=beginJob('Test cancellation');setTimeout(()=>{try{checkJob(j)}catch(e){document.querySelector('#status').textContent=e.name}finally{finishJob(j)}},1500)})()")
         page.locator('#cancelJob').click();wait_text('status','AbortError')
         # Offline availability: download all static assets, then reconnect the homepage in offline mode.
-        open_tool('offline');click('packOffline');wait_text('offlineInfo','Offline pack ready');page.wait_for_function("!document.querySelector('#dialog').classList.contains('job-running')")
+        open_tool('offline');click('packOffline');wait_text('offlineInfo','Offline pack ready');wait_js(page,"!document.querySelector('#dialog').classList.contains('job-running')")
         page.locator('#close').click();context.set_offline(True);page.goto(root);page.wait_for_selector('#quickGrid .quick-card');assert page.locator('#sections .tool-open').count()==58;context.set_offline(False)
         assert not errors,errors
         assert not [u for u in requests if not u.startswith((root,'blob:','data:'))],requests

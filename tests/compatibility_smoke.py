@@ -1,7 +1,7 @@
 """Cross-browser responsive smoke: all tool dialogs, mobile nav and simple text processing."""
 import os
 from playwright.sync_api import sync_playwright
-from smoke_tools import serve
+from smoke_tools import serve, wait_js
 
 def main():
     server=serve();engine=os.environ.get('BROWSER','chromium')
@@ -21,7 +21,7 @@ def main():
                 page.evaluate('(id)=>openTool(id)',id)
                 assert page.locator('#modalTitle').inner_text()
                 page.locator('#close').click()
-                page.wait_for_function("!document.querySelector('#dialog').open && !document.querySelector('#body').children.length")
+                wait_js(page,"!document.querySelector('#dialog').open && !document.querySelector('#body').children.length")
             page.evaluate("openTool('word-count')")
             page.locator('#textInput').fill('Hello world')
             assert page.locator('#stat0').inner_text()=='2'
