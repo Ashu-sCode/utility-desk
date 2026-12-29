@@ -12,7 +12,8 @@ Hosted on GitHub Pages over HTTPS. The deployed application is independent of Ch
 
 ## Highlights
 
-- **58 tools in nine categories**, with searchable cards, quick access, favourites and recently used tools.
+- **58 tools in nine categories**, with task-focused navigation, synonym-aware search, quick access, favourites, recent tools and a saved grid/list preference.
+- **Guided CSC workflows:** application files, document organisation, and scan/print. Mark steps complete, work at your own pace and open compatible output files directly in another tool without re-uploading.
 - **CSC-ready photo and signature preparation:** passport photos, printable sheets, custom dimensions and upload-size limits.
 - **Local file processing:** documents and images are processed on the user's device rather than uploaded to an application server.
 - **Offline support:** download the bundled resources in advance and use core tools without an internet connection.
@@ -33,6 +34,10 @@ Hosted on GitHub Pages over HTTPS. The deployed application is independent of Ch
 | Developer tools | 4 | JSON formatter; Base64 encoder; URL encoder; Hash generator |
 | Everyday tools | 4 | Password generator; Unit converter; Timestamp converter; Percentage calculator |
 | **Total** | **58** | |
+
+### Guided workflows (Phase 2)
+
+Choose a task from **Start with a task** on the homepage, open each relevant step, then mark it complete to move to the next. Steps are optional and progress is session-only. Download any output you need to retain before continuing. Single PDF and image outputs can be passed directly to compatible tools in the same browser via **Continue working with this file**; if the browser does not support that operation, download and reopen the file manually. Tool dialogs also include shareable deep links and applicable guides.
 
 ### Typical workflows
 
@@ -92,7 +97,8 @@ utility-desk/
 ├── .gitignore
 └── dist/                       # Ready-to-serve application
     ├── index.html              # Application shell
-    ├── styles.css              # Responsive styles and themes
+    ├── styles.css              # Shared tool styles and themes
+    ├── ux.css                  # Responsive task-first dashboard and workflow panels
     ├── app.js                  # Main workspace and core tools
     ├── csc.js                  # CSC-oriented tools
     ├── extras.js               # Additional utilities
@@ -161,9 +167,11 @@ The `tests/` directory contains local algorithm checks and browser output smoke 
 ```sh
 npm install --no-save @napi-rs/canvas
 node tests/algorithm_checks.cjs
+node tests/ux_checks.cjs
 python -m pip install playwright Pillow PyMuPDF
 python -m playwright install chromium
 python tests/smoke_tools.py
+python tests/ux_smoke.py
 ```
 
 Tests use synthetic files and a local HTTP server, without uploading customer documents. Browser tests require an installed Chromium executable; set `CHROMIUM_EXECUTABLE` to use an existing installation.
