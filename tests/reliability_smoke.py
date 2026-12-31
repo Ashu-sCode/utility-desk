@@ -44,7 +44,7 @@ def main():
         page.locator('#cancelJob').click();wait_text('status','AbortError')
         # Offline availability: download all static assets, then reconnect the homepage in offline mode.
         open_tool('offline');click('packOffline');wait_text('offlineInfo','Offline pack ready');wait_js(page,"!document.querySelector('#dialog').classList.contains('job-running')")
-        page.locator('#close').click();context.set_offline(True);page.goto(root);page.wait_for_selector('#quickGrid .quick-card');assert page.locator('#quickGrid .quick-card').count()==6;page.locator('#explore').click();assert page.locator('#sections .tool-open').count()==58;context.set_offline(False)
+        page.locator('#close').click();context.set_offline(True);page.goto(root);page.wait_for_selector('#quickGrid .quick-card');assert page.locator('#quickGrid .quick-card').count()==6;page.locator('#explore').click();assert page.locator('#sections .tool-open').count()==58;page.goto(root+'guides/index.html');assert page.locator('h1').inner_text()=='Free CSC tools and document guides';context.set_offline(False)
         assert not errors,errors
         assert not [u for u in requests if not u.startswith((root,'blob:','data:'))],requests
         browser.close()

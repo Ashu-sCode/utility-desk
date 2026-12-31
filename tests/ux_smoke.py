@@ -53,7 +53,7 @@ def main():
         wait_js(page,"document.querySelector('#modalTitle')?.textContent==='File size checker' && document.querySelector('#checkFilesSummary')?.textContent.length>0")
         page.locator('#close').click()
         page.locator('#sideGuides').click()
-        assert page.locator('#guideSection').is_visible() and page.locator('#guideSection .seo-guide-grid a').count()==16
+        assert page.locator('#guideSection').is_visible() and page.locator('#guideSection .seo-guide-grid a').count()==17
         assert not page.locator('#tools').is_visible()
         page.locator('#side [data-view="Home"]').click()
         page.set_viewport_size({'width':390,'height':844})
@@ -61,6 +61,16 @@ def main():
         assert page.locator('#side').evaluate('(e)=>e.classList.contains("open")')
         page.get_by_role('button',name='Close navigation').click()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.goto(url+'#tools')
+        wait_js(page,"!document.querySelector('#tools').hidden && document.querySelectorAll('#sections .tool-open').length===58")
+        page.goto(url+'guides/index.html')
+        assert page.locator('h1').inner_text()=='Free CSC tools and document guides'
+        page.get_by_role('link',name='Photo and signature to KB',exact=True).click()
+        assert page.locator('h1').inner_text()=='Resize Photo and Signature to KB Online'
+        page.locator('.guide-cta').click()
+        wait_js(page,"document.querySelector('#modalTitle')?.textContent==='Photo / signature to KB' && document.querySelector('#dialog').open")
+        page.locator('#close').click()
+        wait_js(page,"!document.querySelector('#dialog').open && !document.querySelector('#body').children.length")
         page.goto(url+'#tool=merge');wait_js(page,"document.querySelector('#modalTitle')?.textContent==='Merge PDF'")
         assert page.locator('#dialog').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
