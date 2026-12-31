@@ -3,9 +3,11 @@ https://ashu-scode.github.io/utility-desk/guides/age-calculator.html
 https://ashu-scode.github.io/utility-desk/guides/compress-image.html
 https://ashu-scode.github.io/utility-desk/guides/compress-pdf.html
 https://ashu-scode.github.io/utility-desk/guides/image-to-text-ocr.html
+https://ashu-scode.github.io/utility-desk/guides/index.html
 https://ashu-scode.github.io/utility-desk/guides/jpg-to-pdf.html
 https://ashu-scode.github.io/utility-desk/guides/merge-pdf.html
 https://ashu-scode.github.io/utility-desk/guides/metadata-remover.html
+https://ashu-scode.github.io/utility-desk/guides/online-application-files.html
 https://ashu-scode.github.io/utility-desk/guides/passport-size-photo.html
 https://ashu-scode.github.io/utility-desk/guides/pdf-size-reducer.html
 https://ashu-scode.github.io/utility-desk/guides/pdf-to-word.html
